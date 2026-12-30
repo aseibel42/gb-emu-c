@@ -26,17 +26,14 @@ CFLAGS := -Wall -Wextra -std=c11 -O2
 
 ifdef OS
     ifeq ($(OS), Windows_NT)
-        # Windows settings
-        LDFLAGS := -L./lib/sdl3/lib -L./lib/sdl3_ttf/lib
-        LDLIBS := -static -lmingw32 -lSDL3main -lSDL3 -lSDL3_ttf -lsetupapi -lole32 -lgdi32 -limm32 -lversion -loleaut32 -lwinmm -lrpcrt4
-        INCS := -I./lib/sdl3/include -I./lib/sdl3_ttf/include -I"C:/msys64/mingw64/include"
+        # Windows (MSYS2 UCRT64)
+        EXE := emu.exe
     endif
-else
-    # Linux settings
-    LDFLAGS := -L./lib
-    LDLIBS := -lSDL3 -lSDL3_ttf
-    INCS :=
 endif
+
+# Windows/Linux shared includes and libraries
+INCS := $(shell pkg-config --cflags sdl3 sdl3-ttf)
+LDLIBS := $(shell pkg-config --libs sdl3 sdl3-ttf)
 
 # Testing related
 TESTDIR := ./test/
